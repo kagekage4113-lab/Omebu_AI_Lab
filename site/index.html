@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>オメブAIラボ</title>
+<meta name="description" content="個人開発「オメブAIラボ」のホームページ。公開中のアプリとツール、開発中のゲームと2Dアバター制作ツールを紹介しています。">
+<link rel="canonical" href="https://kagekage4113-lab.github.io/Omebu_AI_Lab/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="オメブAIラボ">
+<meta property="og:description" content="個人開発「オメブAIラボ」のホームページ。公開中のアプリとツール、開発中のゲームと2Dアバター制作ツールを紹介しています。">
+<meta property="og:url" content="https://kagekage4113-lab.github.io/Omebu_AI_Lab/">
+<meta property="og:image" content="https://kagekage4113-lab.github.io/Omebu_AI_Lab/assets/og.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/neko-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#21131a;--sub:#5d4a52;--gold:#efb93f;--pale:#fbecc6;--red:#8a1a2b;--line:#e2d6da;--link:#8a1a2b;--hero:#efb93f;--heroink:#21131a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1a1015;--ink:#f8edea;--sub:#c6b1b6;--pale:#33222a;--line:#46323a;--link:#f4c65b;--hero:#c98f1e;--heroink:#1a0d12}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1a1015;--ink:#f8edea;--sub:#c6b1b6;--pale:#33222a;--line:#46323a;--link:#f4c65b;--hero:#c98f1e;--heroink:#1a0d12}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.8 "Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI","Noto Sans JP",sans-serif;overflow-x:clip;line-break:strict}
+img{display:block;max-width:100%;height:auto}
+h1,h2{font-family:"Dela Gothic One","Hiragino Sans","Yu Gothic UI",sans-serif;font-weight:900;line-height:1.2;margin:0;text-wrap:balance;word-break:auto-phrase}
+h3{font-weight:900;font-size:24px;line-height:1.35;margin:0;word-break:auto-phrase}
+p{margin:0}
+a{color:var(--link);font-weight:700;text-underline-offset:4px}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:4px}
+.w{max-width:1200px;margin:0 auto;padding-inline:max(20px,4vw)}
+.go{display:inline-flex;align-items:center;min-height:48px;padding:8px 22px;border-radius:999px;background:#8a1a2b;color:#fff;text-decoration:none}
+.go:hover{background:#6d1020}
+.st{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:700;color:var(--sub);margin-bottom:6px}
+.st::before{content:"";flex:none;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff0bd 0 12%,#e5ad3a 45%,#9a6a14);box-shadow:0 0 0 1px #7b5412}
+.st.wip::before{background:none;box-shadow:inset 0 0 0 3px #c08a22}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:18px}
+.links a:not(.go){padding-block:10px}
+</style>
+</head>
+<body>
+<style>
+.hero{position:relative;background:var(--hero);color:var(--heroink);overflow:hidden}
+.nav{display:flex;flex-wrap:wrap;gap:4px 26px;padding-block:14px;position:relative;z-index:2}
+.nav a{color:inherit;text-decoration:none;padding:10px 0;font-size:15px}
+.nav a:hover{text-decoration:underline}
+.hg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:end}
+.ht{padding-block:clamp(36px,7vw,96px);align-self:center;position:relative;z-index:1}
+.ht h1{font-size:clamp(42px,6.6vw,84px);line-height:1.08}
+.ht p{font-size:clamp(17px,1.7vw,20px);max-width:27em;margin-top:22px;font-weight:700}
+.neko{position:relative;width:min(100%,460px);justify-self:center;aspect-ratio:632/800;overflow:hidden}
+.neko::before{content:"";position:absolute;left:50%;top:9%;width:92%;aspect-ratio:1;border-radius:50%;background:#f9dc8d;transform:translateX(-50%)}
+.neko img{position:absolute;left:0;top:0;width:100%}
+.hd{position:absolute;inset:0;transform-origin:50% 62%;animation:sway 7s ease-in-out infinite}
+.bk{z-index:0}.bd{z-index:1}.fr{z-index:2}
+.shut{opacity:0;animation:shut 5.2s steps(1) infinite}
+.open{animation:open 5.2s steps(1) infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.3deg) translateY(2px)}}
+@keyframes shut{0%,95%,100%{opacity:0}96%{opacity:1}98.5%{opacity:0}}
+@keyframes open{0%,95%,100%{opacity:1}96%{opacity:0}98.5%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.hd,.shut,.open{animation:none}html{scroll-behavior:auto}}
+@media (max-width:640px){.hg{grid-template-columns:minmax(0,1fr)}.ht{padding-block:18px 26px}.neko{width:min(82%,340px);aspect-ratio:632/640}.nav{gap:0 16px}.nav a{font-size:14px}.ht .links{gap:6px 16px}.ht .go{padding-inline:18px}}
+</style>
+<header>
+<div class="hero">
+  <nav class="w nav" aria-label="ページ内">
+    <a href="#use">使えるもの</a><a href="#make">作っているもの</a><a href="#openeko">オペねこ</a><a href="#about">ラボ</a>
+  </nav>
+  <div class="w hg">
+    <div class="ht">
+      <h1>オメブ<br>AIラボ</h1>
+      <p>欲しいものを、実際に動くものとして作る個人開発のラボです。アプリ、ゲーム、ゲームを遊ぶAI、AI VTuberを作っています。</p>
+      <div class="links"><a class="go" href="#use">使えるものを見る</a><a href="https://github.com/kagekage4113-lab" style="color:inherit">GitHub</a><a href="https://x.com/Miko_Ai_Project" style="color:inherit">X</a><a href="https://www.twitch.tv/omebuailab" style="color:inherit">Twitch</a></div>
+    </div>
+    <div class="neko" role="img" aria-label="猫耳とヘッドセット、深紅の軍服のキャラクター「オペねこ」">
+      <div class="hd bk"><img src="assets/neko-back.webp" alt="" width="632" height="1149"></div>
+      <div class="bd" style="position:absolute;inset:0"><img src="assets/neko-body.webp" alt="" width="632" height="1149"></div>
+      <div class="hd fr"><img class="open" src="assets/neko-head.webp" alt="" width="632" height="1149"><img class="shut" src="assets/neko-blink.webp" alt="" width="632" height="1149"></div>
+    </div>
+  </div>
+</div>
+</header>
+
+<style>
+.sec{padding-block:clamp(56px,7vw,104px)}
+.sec h2{font-size:clamp(30px,4vw,48px)}
+.lead{color:var(--sub);max-width:40em;margin-top:14px}
+.puchi{margin-top:36px;border-radius:20px;overflow:hidden;background:#fdeee6;color:#21131a}
+.puchi>img{width:100%;aspect-ratio:3/1;object-fit:cover}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);padding:clamp(22px,3.4vw,44px);align-items:center}
+.puchi .st{color:#5d4a52}.puchi a:not(.go){color:#8a1a2b}
+.puchi .shot{border-radius:12px;box-shadow:0 10px 30px #7a3b2a33}
+</style>
+<section>
+<div class="sec w" id="use">
+  <h2>いま使えるもの</h2>
+  <p class="lead">6つとも無料で、GitHubでソースも見られます。上の3つはWindowsに入れるもの、下の3つはスマホのブラウザで開くだけのものです。</p>
+  <article class="puchi">
+    <img src="assets/puchitomo.webp" alt="ぷちとも。デスクトップに、ちいさな話し相手を。" width="2000" height="667">
+    <div class="pg">
+      <div>
+        <p class="st">公開中、Windows 10 / 11</p>
+        <h3>ぷちとも</h3>
+        <p style="margin-top:10px">デスクトップの隅に好きなキャラクターを置いて、文字や声で会話できるアプリです。話しかけると表情を変えて返事をします。自分の立ち絵からキャラクターを作ることもできます。</p>
+        <p style="margin-top:10px">会話にはChatGPTのアカウントを使います。日本語の声はVOICEVOXなどから選べます。</p>
+        <div class="links"><a class="go" href="https://github.com/kagekage4113-lab/puchitomo/releases/latest">ダウンロード</a><a href="https://github.com/kagekage4113-lab/puchitomo">使い方とソース</a></div>
+      </div>
+      <img class="shot" src="assets/puchi-creator.webp" alt="立ち絵からキャラクターを作る画面" width="1140" height="740">
+    </div>
+  </article>
+</div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);padding-bottom:clamp(56px,7vw,104px)}
+.pic{border-radius:16px;overflow:hidden;aspect-ratio:16/9;margin-bottom:20px;background:var(--pale)}
+.pic img{width:100%;height:100%;object-fit:cover}
+.spire{background:#8a1a2b;color:#fff;display:grid;align-content:center;padding:5%;gap:10px}
+.spire b{font-size:clamp(14px,1.5vw,17px);line-height:1.4}
+.tr{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.tr i{font-style:normal;font-weight:900;text-align:center;border-radius:6px;padding:6% 0;background:#ffffff24}
+.tr .on{background:#efb93f;color:#21131a}
+@media (max-width:720px){.pg,.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section>
+<div class="w two">
+  <article>
+    <div class="pic"><img src="assets/yakuyomi.webp" alt="やく読みちゃんのロゴ" width="1100" height="619"></div>
+    <p class="st">公開中、Windows</p>
+    <h3>やく読みちゃん</h3>
+    <p style="margin-top:10px">TwitchとYouTubeの配信チャットを、何語で書かれていても日本語に翻訳して、VOICEVOXの声で読み上げます。翻訳は自分のPCの中のAIで行うので、月額料金はかかりません。OBSの配信画面にも重ねて出せます。</p>
+    <div class="links"><a class="go" href="https://github.com/kagekage4113-lab/yakuyomichan/releases">ダウンロード</a><a href="https://github.com/kagekage4113-lab/yakuyomichan">使い方とソース</a></div>
+  </article>
+  <article>
+    <div class="pic spire" role="img" aria-label="階とターンを選び、同じ並びかシャッフルで戦闘をやり直す流れの図">
+      <b>12階の戦闘を選ぶ</b><div class="tr"><i>9</i><i>10</i><i>11</i><i class="on">12</i><i>13</i><i>14</i><i>15</i><i>16</i></div>
+      <b>4ターン目からやり直す</b><div class="tr"><i>1</i><i>2</i><i>3</i><i class="on">4</i><i>5</i><i>6</i><i>7</i><i>8</i></div>
+    </div>
+    <p class="st">公開中、Slay the Spire 2のMOD</p>
+    <h3>スパイアリプレイ</h3>
+    <p style="margin-top:10px">ソロで遊んだ戦闘を自動で記録して、「この階の、このターンから」やり直せます。引きも敵の動きも記録と同じ並びか、1ターン目からのシャッフルを選べます。本番のセーブデータには書き込みません。日本語と英語に対応しています。</p>
+    <div class="links"><a class="go" href="https://github.com/kagekage4113-lab/ReplaySpire/releases">ダウンロード</a><a href="https://github.com/kagekage4113-lab/ReplaySpire">使い方とソース</a></div>
+  </article>
+</div>
+</section>
+
+<style>
+.ph{background:var(--pale)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.three article{display:flex;flex-direction:column}
+.dev{border:7px solid #21131a;border-radius:30px;overflow:hidden;width:min(100%,270px);margin:0 auto 26px;background:#21131a;aspect-ratio:390/700}
+.dev img{width:100%;border-radius:22px}
+.three .links{margin-top:auto;padding-top:18px}
+.fine{font-size:14px;color:var(--sub);margin-top:10px}
+@media (max-width:760px){.three{grid-template-columns:minmax(0,1fr);gap:56px}}
+</style>
+<section>
+<div class="ph"><div class="w sec three">
+  <article>
+    <div class="dev"><img src="assets/tax.webp" alt="税金メーターの画面。年収480万円の例で、手取りと負担の目安が出ている" width="560" height="1091"></div>
+    <p class="st">ベータ版を公開中、スマホ・PC</p>
+    <h3>税金メーター</h3>
+    <p style="margin-top:10px">収入と経費を入れると、税金と社会保険料、手取りの目安が出ます。「あと50万円稼いだら、いくら残る？」も試せます。入力した内容は端末の中にだけ保存します。</p>
+    <p class="fine">2026年10月時点の資料による目安で、確定申告の代わりにはなりません。</p>
+    <div class="links"><a class="go" href="https://kagekage4113-lab.github.io/tax-simulator/">開く</a><a href="https://github.com/kagekage4113-lab/tax-simulator">ソース</a></div>
+  </article>
+  <article>
+    <div class="dev"><img src="assets/swap.webp" alt="スワップ複利シミュレーターの入力画面" width="560" height="1091"></div>
+    <p class="st">公開中、スマホ・PC</p>
+    <h3>スワップ複利シミュレーター</h3>
+    <p style="margin-top:10px">外貨のスワップを再投資してロットを増やしていくと、純資産と維持率がどう動くかを、グラフと表で確かめられます。レートの下落、維持、上昇を選べます。</p>
+    <p class="fine">スワップは一定として計算します。投資の助言ではなく、将来の結果を保証するものでもありません。</p>
+    <div class="links"><a class="go" href="https://kagekage4113-lab.github.io/swap-sim/">開く</a><a href="https://github.com/kagekage4113-lab/swap-sim">ソース</a></div>
+  </article>
+  <article>
+    <div class="dev"><img src="assets/cal.webp" alt="MyClient Noteのカレンダー画面" width="560" height="1091"></div>
+    <p class="st">公開中、スマホ・PC</p>
+    <h3>MyClient Note</h3>
+    <p style="margin-top:10px">お客さんの来店と売上を、カレンダーでつけるアプリです。会話メモや写真、誕生日も残せて、日別や曜日別の売上がグラフになります。美容室や整体、訪問の仕事などのひな形から始められます。</p>
+    <p class="fine">顧客の情報は、使っている端末のブラウザの中にだけ保存します。</p>
+    <div class="links"><a class="go" href="https://kagekage4113-lab.github.io/calendar_APP/">開く</a><a href="https://github.com/kagekage4113-lab/calendar_APP">ソース</a></div>
+  </article>
+</div></div>
+</section>
+
+<style>
+.ld{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:center;margin-top:44px}
+.parts{background:#efb93f;border-radius:20px;padding:4%}
+.sts{position:relative;margin-top:clamp(56px,7vw,96px)}
+.sts>img{width:100%;border-radius:20px}
+.cap{max-width:44em;margin-top:22px}
+@media (max-width:760px){.ld{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section>
+<div class="w" id="make" style="padding-top:clamp(56px,7vw,104px)">
+  <h2>作っているもの</h2>
+  <p class="lead">まだ完成していないものです。金の輪のしるしは、開発の途中という意味です。</p>
+  <article class="ld">
+    <div class="parts"><img src="assets/ld-parts.webp" alt="オペねこの絵を分けた部品。後ろ髪、猫耳、前髪、顔、目、口の形、ヘッドセット、体" width="1240" height="620"></div>
+    <div>
+      <p class="st wip">開発中、ソースは公開</p>
+      <h3>LD(仮称)</h3>
+      <p style="margin-top:10px">一枚の立ち絵から、動く2Dアバターを作る仕組みです。髪、目、口などを画像生成AIに1つずつ描いてもらい、プログラムが元の絵に合わせて位置と大きさを決め、Unityで動かします。</p>
+      <p style="margin-top:10px">左は、オペねこを組み立てている実際の部品です。ページの一番上のオペねこも、この部品を重ねて動かしています。目標は、どんなキャラクターのどんな絵柄でも、同じ手順で作れることです。</p>
+      <div class="links"><a href="https://github.com/kagekage4113-lab/L2DM">GitHubで見る</a></div>
+    </div>
+  </article>
+  <article class="sts">
+    <img src="assets/sts2.webp" alt="Slay the Spire 2 AI攻略、リージェント挑戦。玉座に座るオペねこ" width="1300" height="732">
+    <div class="cap">
+      <p class="st wip">開発中、ソースは非公開</p>
+      <h3>Slay the Spire 2を自動で遊ぶAI</h3>
+      <p style="margin-top:10px">カードの選択から戦闘まで、全部を自分で判断して遊び続けるAIです。はじめは言語モデルに考えさせていましたが、いまはルールで動く仕組みに作り替えました。リージェントで難易度A10を一度クリアしています。遊ぶ様子は配信で流しています。</p>
+      <div class="links"><a href="https://www.twitch.tv/omebuailab">Twitchで見る</a></div>
+    </div>
+  </article>
+</div>
+</section>
+
+<style>
+.games{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(36px,4vw,56px) clamp(28px,4vw,56px);padding-block:clamp(56px,7vw,96px)}
+.bug{grid-row:span 2}
+.bug img{width:100%;border-radius:20px}
+.sky{background:#2c1d4f;border-radius:20px;padding:7% 4%;margin-bottom:20px}
+.sky img{width:100%;image-rendering:pixelated}
+.dun{border-top:2px solid var(--line);padding-top:28px}
+@media (max-width:760px){.games{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section>
+<div class="w games">
+  <article class="bug">
+    <img src="assets/insect.webp" alt="昆虫シミュレーターの画面。土の上にカブトムシ、倒木、石、アリの巣の入口がある" width="1110" height="625">
+    <p class="st wip" style="margin-top:20px">開発中、ソースは非公開</p>
+    <h3>昆虫生態シミュレーター</h3>
+    <p style="margin-top:10px">クロヤマアリ、カブトムシ、ダンゴムシが同じ土と餌を分け合って暮らす、小さな林の床を観察するゲームです。地上、断面、地中を切り替えて、1匹ずつ、いつ何を食べ、どこで育ったかを追えます。</p>
+    <p style="margin-top:10px">生き方の数値は論文や資料をもとに入れています。目指しているのは、ケースの中に自然が生まれることです。</p>
+  </article>
+  <article>
+    <div class="sky"><img src="assets/stg.webp" alt="ゲーム内のドット絵。霊夢、魔理沙、ルーミア、チルノ" width="1100" height="300"></div>
+    <p class="st wip">開発中、ソースは非公開</p>
+    <h3>東方ローグライク(仮)</h3>
+    <p style="margin-top:10px">道を選びながら6つの面を進む、横スクロールの弾幕シューティングです。攻撃は自動で、プレイヤーは移動と弾よけに集中します。最初の舞台は紅魔郷です。東方Projectの二次創作です。</p>
+  </article>
+  <article class="dun">
+    <p class="st wip">開発中、ソースは非公開</p>
+    <h3>ダンジョン経営ゲーム(名前は未定)</h3>
+    <p style="margin-top:10px">倒れても生き返って帰れるダンジョンを作り、冒険者を迎えるゲームです。阿鼻叫喚になりながらも性格どおりに足掻いて、満足して帰っていく冒険者を眺めます。集めた生命力で魔王ちゃんを育てます。</p>
+  </article>
+</div>
+</section>
+
+<style>
+.crew{background:#8a1a2b;color:#fff}
+.crew .w,.abt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.crew a{color:#ffd77a}
+.crew p{font-size:17px}
+.abt dl{margin:0}.abt dt{font-weight:900}.abt dd{margin:0 0 16px;color:var(--sub)}
+@media (max-width:760px){.crew .w,.abt{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section>
+<div class="crew" id="openeko"><div class="w sec">
+  <h2>オペねこ</h2>
+  <div>
+    <p>ラボの看板を務めるAI VTuberです。猫耳とヘッドセット、深紅の軍服が目印です。配信では、ゲームを遊ぶAIの隣に登場します。</p>
+    <p style="margin-top:12px">体は、LDで作っている2Dアバターです。</p>
+    <div class="links"><a href="https://www.twitch.tv/omebuailab">Twitchの配信ページ</a></div>
+  </div>
+</div></div>
+</section>
+
+<section>
+<div class="w sec abt" id="about">
+  <div>
+    <h2>ラボについて</h2>
+    <p style="margin-top:20px">代表は「おめぶ」。20年来のネット上の名前です。自分が欲しいもの、面倒に感じること、面白いと思ったことから作り始めて、公開できるものは公開しています。</p>
+    <p style="margin-top:12px">感想や不具合の連絡、ご相談は、XのDMへお願いします。</p>
+    <div class="links"><a class="go" href="https://x.com/Miko_Ai_Project">Xで連絡する</a><a href="https://github.com/kagekage4113-lab">GitHub</a></div>
+  </div>
+  <dl>
+    <dt>動いてから見せる</dt><dd>仕様だけで終わらせず、動くものを作って、試して、直します。</dd>
+    <dt>できないことも書く</dt><dd>計算の前提や、未対応の範囲、確かめていないことを、説明書に残します。</dd>
+    <dt>データは手元に</dt><dd>税金メーターとMyClient Noteの入力は、使っている端末の外へ送りません。</dd>
+  </dl>
+</div>
+</section>
+
+<footer style="border-top:2px solid var(--line)">
+<div class="w" style="padding-block:28px 44px;font-size:14px;color:var(--sub)">
+  <p>Slay the Spire 2はMega Critの作品で、このページのMODとAIは非公式のものです。東方ローグライクは、上海アリス幻樂団の東方Projectの二次創作です。ぷちともとやく読みちゃんで使う声は、VOICEVOXと各キャラクターの利用規約に従います。イラストには生成AIを使ったものがあります。</p>
+  <p style="margin-top:12px">© おめぶ / Omebu AI Lab</p>
+</div>
+</footer>
+</body>
+</html>

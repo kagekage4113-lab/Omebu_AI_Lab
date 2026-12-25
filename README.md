@@ -1,3 +1,15 @@
+# オメブAIラボ ホームページ
+
+`site/` の中身が、そのまま https://kagekage4113-lab.github.io/Omebu_AI_Lab/ に公開されます。
+
+- 文章を直す: `site/index.html` を編集して `main` に入れると、自動で公開ページに反映されます。
+- 画像を替える: `site/assets/` の同じ名前のファイルを差し替えます。
+- 公開の設定: Settings → Pages → Source を **GitHub Actions** にします(最初の1回だけ)。
+
+---
+
+以下は、2026年10月の試作版(`data/`・`src/`・`scripts/`)の説明です。いまの公開ページでは使っていません。
+
 # Omebu AI Lab(仮称)
 
 個人開発の作品(ソフトウェア、AIツール、シミュレータ、ゲーム)を紹介するポートフォリオサイトです。
